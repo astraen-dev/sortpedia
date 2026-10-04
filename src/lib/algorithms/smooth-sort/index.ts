@@ -1,3 +1,4 @@
+import { leonardoForestGraph } from '../graph';
 import type { SortEvent } from '../types';
 
 /**
@@ -272,6 +273,12 @@ export default function* smoothSort(arr: number[]): Generator<SortEvent> {
 	let p = 1n;
 	let pshift = 1;
 	let trail: number;
+	yield {
+		type: 'structure',
+		text: 'Start with one Leonardo heap.',
+		graph: leonardoForestGraph(arr, head, p, pshift, lp),
+		graphFocus: ['leo-0']
+	};
 
 	// Build the Heap
 	while (head < high) {
@@ -296,6 +303,12 @@ export default function* smoothSort(arr: number[]): Generator<SortEvent> {
 		}
 		p |= 1n;
 		head++;
+		yield {
+			type: 'structure',
+			text: `Leonardo forest now covers indices 0–${head}.`,
+			graph: leonardoForestGraph(arr, head, p, pshift, lp),
+			graphFocus: [`leo-${head}`]
+		};
 	}
 
 	yield* trinkle(arr, head, p, pshift, false, lp, buffer);
@@ -303,7 +316,8 @@ export default function* smoothSort(arr: number[]): Generator<SortEvent> {
 	yield {
 		type: 'info',
 		text: 'Heap construction complete. Dequeuing and sorting.',
-		highlights: {}
+		highlights: {},
+		graph: leonardoForestGraph(arr, head, p, pshift, lp)
 	};
 
 	// Dequeue and Sort
@@ -328,7 +342,9 @@ export default function* smoothSort(arr: number[]): Generator<SortEvent> {
 		yield {
 			type: 'sorted',
 			text: `Element at index ${head + 1} is sorted.`,
-			sorted: [head + 1]
+			sorted: [head + 1],
+			graph: leonardoForestGraph(arr, head, p, pshift, lp),
+			graphFocus: [`leo-${head}`]
 		};
 	}
 
@@ -336,6 +352,8 @@ export default function* smoothSort(arr: number[]): Generator<SortEvent> {
 	yield {
 		type: 'sorted',
 		text: 'Finished: Array is fully sorted.',
-		sorted: [0, 1]
+		sorted: [0, 1],
+		graph: { kind: 'forest', nodes: [], edges: [], width: 360, height: 190 },
+		graphFocus: []
 	};
 }

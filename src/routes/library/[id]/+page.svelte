@@ -14,6 +14,7 @@ import {
 import CodeBlock from '$lib/components/CodeBlock.svelte';
 import Latex from '$lib/components/Latex.svelte';
 import TextWithLatex from '$lib/components/TextWithLatex.svelte';
+import StringVisualizer from '$lib/components/visualizer/StringVisualizer.svelte';
 import VisualizerDisplay from '$lib/components/visualizer/VisualizerDisplay.svelte';
 import { VisualizerEngine } from '$lib/stores/visualizer.svelte';
 
@@ -65,7 +66,7 @@ const demoEngine = new VisualizerEngine(0);
 
 // Reset demo when algorithm or size changes
 $effect(() => {
-	if (algorithm) {
+	if (algorithm && (!algorithm.mode || algorithm.mode === 'numbers')) {
 		// Wrap internal state reads in untrack() to prevent infinite loops.
 		// This tells Svelte: "Execute this, but don't track any state read inside as a dependency."
 		untrack(() => {
@@ -222,7 +223,9 @@ function runDemo() {
 						{/if}
 
 						<!-- Stability Tag -->
-						{#if algorithm.stable}
+						{#if algorithm.mode === 'suffix'}
+							<span class="rounded-full bg-violet-100 px-4 py-1.5 text-sm font-bold text-violet-800">Suffix Array</span>
+						{:else if algorithm.stable}
 							<div class="group relative">
 								<span
 									class="bg-green-100 text-green-800 cursor-help rounded-full px-4 py-1.5 text-sm font-bold"
@@ -270,20 +273,23 @@ function runDemo() {
 			<div class="lg:col-span-1 lg:col-start-3">
 				<div class="sticky top-24 space-y-6">
 					<a
-						href={`/visualizer?algo=${algorithm.id}`}
+						href={algorithm.mode && algorithm.mode !== 'numbers' ? `/strings?algo=${algorithm.id}` : `/visualizer?algo=${algorithm.id}`}
 						class="bg-primary hover:bg-primary-dark focus:ring-primary/50 flex w-full items-center justify-center gap-2.5 rounded-lg py-3 font-bold text-white shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-2"
 					>
 						<CirclePlay size={20} />
 						Visualize Fullscreen
 					</a>
+					{#if algorithm.mode && algorithm.mode !== 'numbers'}
+						<StringVisualizer algorithm={algorithm.id} compact />
+					{:else}
 					<div class="bg-surface-50 border-surface-200 overflow-hidden rounded-xl border shadow-sm">
 						<div class="border-surface-200 border-b bg-white p-4">
 							<h3 class="font-bold">Demo</h3>
 							<p class="text-xs text-gray-500">{DEMO_SIZE} elements • {DEMO_SPEED}x Speed</p>
 						</div>
 
-						<div class="bg-surface-100 h-48 p-4">
-							<VisualizerDisplay engine={demoEngine} />
+						<div class="bg-surface-100 {algorithm.visualization === 'nodes' ? 'h-80' : 'h-48'} p-4">
+							<VisualizerDisplay engine={demoEngine} algorithmId={algorithm.id} />
 						</div>
 
 						<div class="grid grid-cols-2 gap-2 bg-white p-4">
@@ -323,6 +329,7 @@ function runDemo() {
 							{/if}
 						</div>
 					</div>
+					{/if}
 
 					{#if algorithm.details.funFacts && algorithm.details.funFacts.length > 0}
 						<div class="bg-primary/5 border-primary/10 rounded-xl border p-6">
@@ -453,8 +460,8 @@ function runDemo() {
 					<h2 class="text-surface-900 mb-4 text-2xl font-bold">Implementation</h2>
 					<CodeBlock
 						code={algorithm.details.javascript}
-						language="JavaScript"
-						filename={`${algorithm.id}.js`}
+						language={algorithm.details.codeLanguage ?? 'JavaScript'}
+						filename={algorithm.details.codeFilename ?? `${algorithm.id}.${algorithm.details.codeLanguage === 'TypeScript' ? 'ts' : algorithm.details.codeLanguage === 'C++' ? 'cpp' : 'js'}`}
 					/>
 				</section>
 			</div>

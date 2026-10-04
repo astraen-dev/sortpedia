@@ -5,6 +5,7 @@ import { page } from '$app/state';
 
 const navItems = [
 	['Visualizer', '/visualizer'],
+	['Strings', '/strings'],
 	['Compare', '/compare'],
 	['Benchmark', '/benchmark'],
 	['Library', '/library'],
@@ -44,7 +45,7 @@ function isActive(path: string) {
 		</div>
 
 		<!-- Desktop Nav -->
-		<nav class="hidden gap-8 md:flex">
+		<nav class="hidden gap-4 md:flex lg:gap-8">
 			{#each navItems as [label, href] (href)}
 				<a
 					href={resolve(href)}

@@ -16,7 +16,11 @@ self.onmessage = async (e: MessageEvent<BenchmarkRequest>) => {
 	try {
 		// Dynamically import the perf.ts file for the requested algorithm
 		const algoModule = await import(`../algorithms/${id}/perf.ts`);
-		const sortFn = algoModule.default as (arr: number[]) => number[];
+		const sortFn = algoModule.default as (arr: number[]) => number[] | Promise<number[]>;
+
+		// Load async modules such as GrailSort's Wasm before timing.
+		const warmup = sortFn([3, 1, 2]);
+		if (warmup instanceof Promise) await warmup;
 
 		let totalTime = 0;
 
@@ -26,7 +30,8 @@ self.onmessage = async (e: MessageEvent<BenchmarkRequest>) => {
 			const arr = Array.from({ length: arraySize }, () => Math.floor(Math.random() * 10000));
 
 			const start = performance.now();
-			sortFn(arr);
+			const result = sortFn(arr);
+			if (result instanceof Promise) await result;
 			const end = performance.now();
 
 			totalTime += end - start;

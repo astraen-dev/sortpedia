@@ -43,6 +43,8 @@ export const categoryExplanations = {
 	Parallel: 'Divides the sorting task across multiple processors to improve speed.',
 	'Cache-Efficient': 'Optimized to minimize cache misses and improve memory access patterns.',
 	Online: 'Can sort a list as it receives it, without needing to know the entire list in advance.',
+	String: 'Orders text by character prefixes or buckets.',
+	Suffix: 'Builds an ordered index of every suffix of one text.',
 	Esoteric:
 		'Algorithms that are more conceptual, humorous, or illustrative of a theoretical point than for practical use.'
 };

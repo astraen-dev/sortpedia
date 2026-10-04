@@ -17,6 +17,7 @@ From industry standards like **Quick Sort** and **Merge Sort** to chaotic esoter
 Watch algorithms process data step-by-step.
 
 - **Control Time:** Pause, play, step forward/backward, and adjust speed.
+- **Structure-Aware Views:** Heap and tree algorithms use node diagrams; array algorithms use bars.
 - **Live Metrics:** Track comparisons, swaps, and array accesses in real-time.
 - **Code Highlighting:** See exactly which line of code is executing.
 
@@ -44,7 +45,7 @@ A dedicated wiki for every algorithm.
 
 ## Supported Algorithms
 
-SortPedia currently implements **31 algorithms**, from industry standards to esoteric jokes.
+SortPedia currently implements **57 algorithms**, from industry standards to esoteric jokes. Three string-focused entries use the `/strings` lab; SA-IS builds a suffix array rather than reordering a list.
 Each is visualized with detailed explanations of its properties. See the full list [below](#implemented-algorithms).
 
 ## Tech Stack
@@ -55,7 +56,8 @@ Each is visualized with detailed explanations of its properties. See the full li
 - **Math Rendering:** KaTeX
 - **Architecture:**
   - **Web Workers:** Heavy sorting logic runs off the main thread.
-  - **Generators:** Algorithms are implemented as generator functions to yield exact steps for visualization.
+  - **Generators:** Algorithms yield exact steps for visualization.
+  - **WebAssembly:** The original MIT-licensed GrailSort runs with instrumented comparisons and writes.
 
 ## Getting Started
 
@@ -87,36 +89,62 @@ Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
 
 ## Implemented Algorithms
 
-| Algorithm               |                                               Languages                                               |
-| :---------------------- | :---------------------------------------------------------------------------------------------------: |
-| Binary Insertion Sort   | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Bogo Sort               | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Bogobogo Sort           | ![TypeScript](https://img.shields.io/badge/-3178C6?style=flat-square&logo=typescript&logoColor=white) |
-| Bozo Sort               | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Bubble Sort             | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Cocktail Sort           | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Comb Sort               | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Counting Sort           | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Cycle Sort              | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Gnome Sort              | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Heap Sort               | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Insertion Sort          | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Algorithm | Implementation |
+| :--- | :--- |
+| 3-Way Quick Sort | `JavaScript` |
+| Batcher Odd-Even Merge Sort | `TypeScript` |
+| Binary Insertion Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Bitonic Sort | `TypeScript` |
+| Bogo Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Bogobogo Sort | ![TypeScript](https://img.shields.io/badge/-3178C6?style=flat-square&logo=typescript&logoColor=white) |
+| Bottom-Up Merge Sort | `JavaScript` |
+| Bozo Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Bubble Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Bucket Sort | `TypeScript` |
+| Burstsort | `TypeScript` |
+| Cartesian Tree Sort | `TypeScript` |
+| Cocktail Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Comb Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Counting Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Cycle Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Distributed Bucket Sort | `TypeScript` |
+| Dual-Pivot Quick Sort | `JavaScript` |
+| Flashsort | `TypeScript` |
+| Gnome Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Grail Sort | `C++` |
+| Heap Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| In-Place Merge Sort | `TypeScript` |
+| Insertion Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Integer Spreadsort | `TypeScript` |
 | Intelligent Design Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Intro Sort              | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Merge Sort              | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Miracle Sort            | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Odd-Even Sort           | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Pancake Sort            | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Patience Sort           | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Quantum Bogo Sort       | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Quick Sort              | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Radix Sort              | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Selection Sort          | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Shell Sort              | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Slow Sort               | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Smooth Sort             | ![TypeScript](https://img.shields.io/badge/-3178C6?style=flat-square&logo=typescript&logoColor=white) |
-| Stalin Sort             | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Stooge Sort             | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Strand Sort             | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Thanos Sort             | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
-| Tree Sort               | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Intro Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Library Sort | `TypeScript` |
+| Merge Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Miracle Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Natural Merge Sort | `JavaScript` |
+| Odd-Even Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Pancake Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Parallel Merge Sort | `TypeScript` |
+| Patience Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Pigeonhole Sort | `TypeScript` |
+| Quantum Bogo Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Quick Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Radix Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Randomized Quick Sort | `JavaScript` |
+| Randomized Shellsort | `TypeScript` |
+| Sample Sort | `TypeScript` |
+| Selection Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Shell Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Skip List Sort | `TypeScript` |
+| Slow Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Smooth Sort | ![TypeScript](https://img.shields.io/badge/-3178C6?style=flat-square&logo=typescript&logoColor=white) |
+| Splay Sort | `TypeScript` |
+| Stalin Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Stooge Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Strand Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Suffix Array Induced Sorting (SA-IS) | `TypeScript` |
+| Thanos Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Tournament Sort | `JavaScript` |
+| Treap Sort | `TypeScript` |
+| Tree Sort | ![JavaScript](https://img.shields.io/badge/-F7DF1E?style=flat-square&logo=javascript&logoColor=black) |
+| Triesort | `TypeScript` |

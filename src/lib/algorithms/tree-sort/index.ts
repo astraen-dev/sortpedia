@@ -1,3 +1,4 @@
+import { treeGraph } from '../graph';
 import type { SortEvent } from '../types';
 
 // Define the Node for our Binary Search Tree.
@@ -14,6 +15,15 @@ class Node {
 	}
 }
 
+function graphOf(root: Node | null) {
+	return treeGraph(root, {
+		id: (node) => `tree-${node.originalIndex}`,
+		value: (node) => node.value,
+		left: (node) => node.left,
+		right: (node) => node.right
+	});
+}
+
 /**
  * Main generator function for Tree Sort.
  * @param arr The array to be sorted.
@@ -24,6 +34,12 @@ export default function* (arr: number[]): Generator<SortEvent> {
 	const n = arr.length;
 	if (n <= 1) {
 		if (n === 1) {
+			yield {
+				type: 'structure',
+				text: 'Single-node binary search tree.',
+				graph: graphOf(new Node(arr[0], 0)),
+				graphFocus: ['tree-0']
+			};
 			yield {
 				type: 'sorted',
 				text: 'Single element is already sorted.',
@@ -40,7 +56,8 @@ export default function* (arr: number[]): Generator<SortEvent> {
 	yield {
 		type: 'info',
 		text: 'Phase 1: Building Binary Search Tree.',
-		highlights: {}
+		highlights: {},
+		graph: graphOf(root)
 	};
 
 	for (let i = 0; i < n; i++) {
@@ -54,6 +71,12 @@ export default function* (arr: number[]): Generator<SortEvent> {
 		};
 		// The insert helper is a generator that yields comparison events.
 		root = yield* insert(root, valueToInsert, i);
+		yield {
+			type: 'structure',
+			text: `Inserted ${valueToInsert} into the binary search tree.`,
+			graph: graphOf(root),
+			graphFocus: [`tree-${i}`]
+		};
 	}
 
 	// --- Phase 2: In-order Traversal and Array Update ---
@@ -71,7 +94,8 @@ export default function* (arr: number[]): Generator<SortEvent> {
 	yield {
 		type: 'sorted',
 		text: 'Finished: Array is fully sorted.',
-		sorted: Array.from({ length: n }, (_, i) => i) // Ensure all are green
+		sorted: Array.from({ length: n }, (_, i) => i), // Ensure all are green
+		graphFocus: []
 	};
 }
 
@@ -150,6 +174,7 @@ function* inorder(
 		writes: {
 			[targetIndex]: valueToWrite
 		},
+		graphFocus: [`tree-${node.originalIndex}`],
 		sorted: [targetIndex] // Mark as persistently sorted immediately
 	};
 

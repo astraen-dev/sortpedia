@@ -6,12 +6,16 @@ import TextWithLatex from '$lib/components/TextWithLatex.svelte';
 import VisualizerDisplay from '$lib/components/visualizer/VisualizerDisplay.svelte';
 import { VisualizerEngine } from '$lib/stores/visualizer.svelte';
 
+const numericAlgorithms = algorithms.filter(
+	(algorithm) => !algorithm.mode || algorithm.mode === 'numbers'
+);
+
 // Independent engines for comparison
 const engineA = new VisualizerEngine(40);
 const engineB = new VisualizerEngine(40);
 
-let algoIdA = $state(algorithms[0].id);
-let algoIdB = $state(algorithms[1].id);
+let algoIdA = $state(numericAlgorithms[0].id);
+let algoIdB = $state(numericAlgorithms[1].id);
 
 // Derived state for info blocks
 let infoA = $derived(getAlgorithm(algoIdA));
@@ -202,13 +206,13 @@ onMount(() => {
 					disabled={isRunning}
 					class="border-surface-200 bg-surface-50 focus:border-primary focus:ring-primary/20 rounded-md border p-2 text-sm transition-shadow focus:ring-2 focus:outline-none disabled:opacity-50"
 				>
-					{#each algorithms as algo (algo.id)}
+					{#each numericAlgorithms as algo (algo.id)}
 						<option value={algo.id} disabled={algo.id === algoIdB}>{algo.name}</option>
 					{/each}
 				</select>
 			</div>
 			<div class="bg-surface-100 relative flex-1 overflow-hidden rounded-md p-4 shadow-inner">
-				<VisualizerDisplay engine={engineA} />
+				<VisualizerDisplay engine={engineA} algorithmId={algoIdA} />
 			</div>
 		</div>
 
@@ -224,13 +228,13 @@ onMount(() => {
 					disabled={isRunning}
 					class="border-surface-200 bg-surface-50 focus:border-primary focus:ring-primary/20 rounded-md border p-2 text-sm transition-shadow focus:ring-2 focus:outline-none disabled:opacity-50"
 				>
-					{#each algorithms as algo (algo.id)}
+					{#each numericAlgorithms as algo (algo.id)}
 						<option value={algo.id} disabled={algo.id === algoIdA}>{algo.name}</option>
 					{/each}
 				</select>
 			</div>
 			<div class="bg-surface-100 relative flex-1 overflow-hidden rounded-md p-4 shadow-inner">
-				<VisualizerDisplay engine={engineB} />
+				<VisualizerDisplay engine={engineB} algorithmId={algoIdB} />
 			</div>
 		</div>
 	</div>

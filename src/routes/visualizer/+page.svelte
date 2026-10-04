@@ -18,11 +18,15 @@ import VisualizerDisplay from '$lib/components/visualizer/VisualizerDisplay.svel
 import { hasEmbedMode } from '$lib/embed';
 import { visualizer } from '$lib/stores/visualizer.svelte';
 
+const numericAlgorithms = algorithms.filter(
+	(algorithm) => !algorithm.mode || algorithm.mode === 'numbers'
+);
+
 // Check URL for a pre-selected algorithm, otherwise default to the first one.
 const isValidAlgo = (id: string | null): id is string =>
-	!!id && algorithms.some((a) => a.id === id);
+	!!id && numericAlgorithms.some((a) => a.id === id);
 const urlAlgo = page.url.searchParams.get('algo');
-let selectedAlgo = $state(isValidAlgo(urlAlgo) ? urlAlgo : algorithms[0].id);
+let selectedAlgo = $state(isValidAlgo(urlAlgo) ? urlAlgo : numericAlgorithms[0].id);
 let isEmbedMode = $derived(hasEmbedMode(page.url.searchParams));
 
 // Derived state for descriptions
@@ -119,7 +123,7 @@ onMount(() => {
 			</div>
 		{/if}
 
-		<VisualizerDisplay engine={visualizer} />
+		<VisualizerDisplay engine={visualizer} algorithmId={selectedAlgo} />
 	</div>
 
 	<!-- Controls Panel -->
@@ -172,7 +176,7 @@ onMount(() => {
 				onchange={handleAlgoChange}
 				class="border-surface-200 bg-surface-50 focus:border-primary focus:ring-primary/20 rounded-md border p-2 transition-shadow focus:ring-2 focus:outline-none"
 			>
-				{#each algorithms as algo (algo.id)}
+				{#each numericAlgorithms as algo (algo.id)}
 					<option value={algo.id}>{algo.name}</option>
 				{/each}
 			</select>

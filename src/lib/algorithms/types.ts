@@ -23,6 +23,8 @@ export interface AlgorithmInfo {
 		| 'Parallel'
 		| 'Cache-Efficient'
 		| 'Online'
+		| 'String'
+		| 'Suffix'
 		| 'Esoteric'
 	)[];
 	complexity: {
@@ -35,6 +37,8 @@ export interface AlgorithmInfo {
 	adaptive: boolean;
 	inPlace: boolean;
 	warningThreshold?: number;
+	mode?: 'numbers' | 'strings' | 'suffix';
+	visualization?: 'bars' | 'nodes';
 	description: string;
 	details: {
 		summary: string;
@@ -42,6 +46,8 @@ export interface AlgorithmInfo {
 		advantages: string[];
 		disadvantages: string[];
 		javascript: string;
+		codeLanguage?: 'JavaScript' | 'TypeScript' | 'C++';
+		codeFilename?: string;
 		funFacts?: string[];
 	};
 }
@@ -55,6 +61,29 @@ export interface StructuralEvent {
 	type: 'add' | 'remove';
 	index: number;
 	value?: number;
+}
+
+export interface GraphNode {
+	id: string;
+	value: number;
+	x: number;
+	y: number;
+	arrayIndex?: number;
+	label?: string;
+}
+
+export interface GraphEdge {
+	from: string;
+	to: string;
+	label?: string;
+}
+
+export interface GraphSnapshot {
+	kind: 'tree' | 'heap' | 'forest' | 'skip-list' | 'tournament';
+	nodes: GraphNode[];
+	edges: GraphEdge[];
+	width: number;
+	height: number;
 }
 
 export interface SortEvent {
@@ -77,6 +106,10 @@ export interface SortEvent {
 
 	// State: Indices to mark as sorted
 	sorted?: number[];
+
+	// A serializable snapshot of a tree/heap structure at this step.
+	graph?: GraphSnapshot;
+	graphFocus?: string[];
 }
 
 export interface SortWorkerRequest {
@@ -87,4 +120,5 @@ export interface SortWorkerRequest {
 export interface SortWorkerResponse {
 	trace: SortEvent[];
 	sortedArray: number[];
+	error?: string;
 }

@@ -2,7 +2,7 @@ import { algorithms } from '$lib/algorithms';
 
 export async function GET() {
 	const site = 'https://sortpedia.com';
-	const pages = ['/', '/visualizer', '/compare', '/benchmark', '/library', '/about'];
+	const pages = ['/', '/visualizer', '/strings', '/compare', '/benchmark', '/library', '/about'];
 
 	const sitemap = `<?xml version="1.0" encoding="UTF-8" ?>
 <urlset

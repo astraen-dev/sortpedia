@@ -2,6 +2,7 @@ import type { AlgorithmInfo } from '../types';
 
 export const data: AlgorithmInfo = {
 	id: 'tree-sort',
+	visualization: 'nodes',
 	name: 'Tree Sort',
 	group: 'Comparison-Based',
 	category: ['Tree'],

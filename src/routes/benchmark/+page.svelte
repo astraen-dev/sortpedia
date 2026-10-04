@@ -80,7 +80,7 @@ let warningMessage = $derived.by(() => {
 
 	if (dangerAlgos.length > 0) {
 		const names = dangerAlgos.map((a) => a?.name).join(', ');
-		return `Caution: You are benchmarking ${names} with ${arraySize} elements. These algorithms have exponential complexity and may freeze the browser for an extended period.`;
+		return `Caution: Benchmarking ${names} with ${arraySize} elements may take a long time.`;
 	}
 	return null;
 });

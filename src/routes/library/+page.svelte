@@ -270,7 +270,9 @@ function resetFilters() {
 							{/if}
 
 							<!-- Stability Tag with Tooltip -->
-							{#if algo.stable}
+							{#if algo.mode === 'suffix'}
+								<span class="rounded border border-violet-200 bg-violet-100 px-2 py-1 text-xs font-medium text-violet-800">Suffix Array</span>
+							{:else if algo.stable}
 								<div class="group/tooltip relative">
 									<span
 										class="bg-green-100 text-green-800 border-green-200 cursor-help rounded border px-2 py-1 text-xs font-medium"

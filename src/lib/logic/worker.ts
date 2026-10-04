@@ -6,7 +6,9 @@ self.onmessage = async (e: MessageEvent<SortWorkerRequest>) => {
 	try {
 		// Dynamically import the specific algorithm's logic module.
 		const algoModule = await import(`../algorithms/${algorithm}/index.ts`);
-		const sortFn = algoModule.default as (arr: number[]) => Generator<SortEvent>;
+		const sortFn = algoModule.default as (
+			arr: number[]
+		) => Generator<SortEvent> | AsyncGenerator<SortEvent>;
 
 		// Create a working copy of the array
 		const workingArray = [...array];
@@ -14,7 +16,7 @@ self.onmessage = async (e: MessageEvent<SortWorkerRequest>) => {
 		const trace: SortEvent[] = [];
 
 		// Run generator to completion and record every event
-		for (const event of generator) {
+		for await (const event of generator) {
 			trace.push(event);
 		}
 
@@ -26,7 +28,10 @@ self.onmessage = async (e: MessageEvent<SortWorkerRequest>) => {
 		self.postMessage(response);
 	} catch (error) {
 		console.error(`Failed to load or run algorithm '${algorithm}':`, error);
-		// Optionally, post an error message back to the main thread
-		// self.postMessage({ error: `Algorithm ${algorithm} failed.` });
+		self.postMessage({
+			trace: [],
+			sortedArray: array,
+			error: error instanceof Error ? error.message : String(error)
+		} as SortWorkerResponse);
 	}
 };

@@ -81,7 +81,7 @@ import TextWithLatex from '$lib/components/TextWithLatex.svelte';
 			</div>
 			<h3 class="text-surface-900 mb-2 text-lg font-bold">Performance Benchmarking</h3>
 			<p class="text-surface-600 text-sm leading-relaxed">
-				Run actual performance tests in your browser. Our multi-threaded engine allows you to
+				Run actual performance tests in your browser. Our worker-based engine allows you to
 				measure raw execution time across averaged runs without freezing the UI.
 			</p>
 		</div>

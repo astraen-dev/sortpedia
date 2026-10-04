@@ -2,6 +2,7 @@ import type { AlgorithmInfo } from '../types';
 
 export const data: AlgorithmInfo = {
 	id: 'smooth-sort',
+	visualization: 'nodes',
 	name: 'Smooth Sort',
 	group: 'Comparison-Based',
 	category: ['Heap', 'Selection'],

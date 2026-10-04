@@ -2,6 +2,7 @@ import type { AlgorithmInfo } from '../types';
 
 export const data: AlgorithmInfo = {
 	id: 'heap-sort',
+	visualization: 'nodes',
 	name: 'Heap Sort',
 	group: 'Comparison-Based',
 	category: ['Heap', 'Selection'],

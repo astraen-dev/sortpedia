@@ -1,5 +1,5 @@
 import { SvelteSet } from 'svelte/reactivity';
-import type { SortEvent, SortWorkerResponse } from '$lib/algorithms/types';
+import type { GraphSnapshot, SortEvent, SortWorkerResponse } from '$lib/algorithms/types';
 
 // Helper to track items uniquely through structural changes
 export interface VisualizerItem {
@@ -22,8 +22,11 @@ export class VisualizerEngine {
 	activeHighlights = $state<Record<number, string>>({});
 	currentText = $state<string>('Ready to sort');
 	sortedIndices = $state(new SvelteSet<number>());
+	activeGraph = $state<GraphSnapshot | null>(null);
+	graphFocus = $state<string[]>([]);
 
 	private worker: Worker | null = null;
+	private requestId = 0;
 	private timer: number | null = null;
 	private initialArray: VisualizerItem[] = [];
 	private nextId = 0;
@@ -64,18 +67,34 @@ export class VisualizerEngine {
 
 	async runAlgorithm(algoId: string) {
 		this.resetPlayback();
+		this.trace = [];
+		this.totalOperations = 0;
+		const requestId = this.requestId;
 
 		// Initialize Worker
-		if (this.worker) this.worker.terminate();
 		const WorkerModule = await import('$lib/logic/worker?worker');
+		if (requestId !== this.requestId) return;
 		this.worker = new WorkerModule.default();
 
 		this.worker.onmessage = (e: MessageEvent<SortWorkerResponse>) => {
-			const { trace } = e.data;
+			if (requestId !== this.requestId) return;
+			this.worker?.terminate();
+			this.worker = null;
+			const { trace, error } = e.data;
+			if (error) {
+				this.currentText = `Sort failed: ${error}`;
+				this.pause();
+				return;
+			}
 			this.trace = trace;
 			// We do not count 'sorted' events as operations
 			this.totalOperations = trace.filter((event) => event.type !== 'sorted').length;
 			this.play();
+		};
+		this.worker.onerror = () => {
+			if (requestId !== this.requestId) return;
+			this.currentText = 'Sort worker failed';
+			this.pause();
 		};
 
 		// Send simple number array to worker (it doesn't need to know about IDs)
@@ -101,6 +120,7 @@ export class VisualizerEngine {
 	}
 
 	reset() {
+		this.cancelWorker();
 		this.pause();
 		this.trace = [];
 		this.stepIndex = 0;
@@ -109,19 +129,30 @@ export class VisualizerEngine {
 		this.activeHighlights = {};
 		this.currentText = 'Ready to sort';
 		this.sortedIndices = new SvelteSet();
+		this.activeGraph = null;
+		this.graphFocus = [];
 		if (this.initialArray.length > 0) {
 			this.array = this.initialArray.map((item) => ({ ...item }));
 		}
 	}
 
 	resetPlayback() {
+		this.cancelWorker();
 		this.pause();
 		this.stepIndex = 0;
 		this.operationIndex = 0;
 		this.activeHighlights = {};
 		this.currentText = 'Ready to sort';
 		this.sortedIndices = new SvelteSet();
+		this.activeGraph = null;
+		this.graphFocus = [];
 		this.array = this.initialArray.map((item) => ({ ...item }));
+	}
+
+	private cancelWorker() {
+		this.requestId++;
+		this.worker?.terminate();
+		this.worker = null;
 	}
 
 	stepBack() {
@@ -135,6 +166,8 @@ export class VisualizerEngine {
 		// Deep copy to restore initial state
 		this.array = this.initialArray.map((item) => ({ ...item }));
 		this.sortedIndices = new SvelteSet();
+		this.activeGraph = null;
+		this.graphFocus = [];
 		this.operationIndex = 0;
 
 		// Replay loop
@@ -224,6 +257,8 @@ export class VisualizerEngine {
 	}
 
 	private applyEventData(event: SortEvent) {
+		if (event.graph) this.activeGraph = event.graph;
+		if (event.graphFocus) this.graphFocus = event.graphFocus;
 		// 1. Handle Structural Changes (Add/Remove)
 		if (event.structural) {
 			for (const change of event.structural) {
